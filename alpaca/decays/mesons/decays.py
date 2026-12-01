@@ -1,5 +1,6 @@
 from .invisible import *
 from .visible import *
+from .kpipialp import kplus_pipi0_width, kl_pi0pi0_width, kl_pipi_width, ks_pipi_width
 from ...constants import(
     mUpsilon1S, BeeUpsilon1S,
     mUpsilon3S,
@@ -33,8 +34,12 @@ meson_to_alp = {
     ('B-', ('alp', 'rho-')): lambda ma, couplings, fa, br_dark, **kwargs: Bplustorhoa(ma, couplings, fa, **kwargs)/GammaB,
     ('Bs', ('alp', 'phi')): lambda ma, couplings, fa, br_dark, **kwargs: Bstophia(ma, couplings, fa, **kwargs)/GammaBs,
     ('K+', ('alp', 'pion+')): lambda ma, couplings, fa, br_dark, **kwargs: Kplustopia(ma, couplings, fa, **kwargs),
+    ('K+', ('alp', 'pion+', 'pion0')): lambda ma, couplings, fa, br_dark, **kwargs: kplus_pipi0_width(ma, couplings, fa)/GammaK,
     ('K-', ('alp', 'pion-')): lambda ma, couplings, fa, br_dark, **kwargs: Kplustopia(ma, couplings, fa, **kwargs),
     ('KL', ('alp', 'pion0')): lambda ma, couplings, fa, br_dark, **kwargs: KLtopia(ma, couplings, fa, **kwargs),
+    ('KL', ('alp', 'pion0', 'pion0')): lambda ma, couplings, fa, br_dark, **kwargs: kl_pi0pi0_width(ma, couplings, fa)/GammaKL,
+    ('KL', ('alp', 'pion+', 'pion-')): lambda ma, couplings, fa, br_dark, **kwargs: kl_pipi_width(ma, couplings, fa)/GammaKL,
+    ('KS', ('alp', 'pion+', 'pion-')): lambda ma, couplings, fa, br_dark, **kwargs: ks_pipi_width(ma, couplings, fa)/GammaKS,
     ('KS', ('alp', 'pion0')): lambda ma, couplings, fa, br_dark, **kwargs: KStopia(ma, couplings, fa, **kwargs),
     ('D0', ('alp', 'pion0')): lambda ma, couplings, fa, br_dark, **kwargs: D0topi0a(ma, couplings, fa, **kwargs)/GammaD0,
     ('D0', ('alp', 'eta')): lambda ma, couplings, fa, br_dark, **kwargs: D0toetaa(ma, couplings, fa, **kwargs)/GammaD0,
@@ -94,18 +99,18 @@ meson_widths = {
 def meson_width(meson, ma, couplings, fa, br_dark=0, **kwargs):
     """
     Calculate the total width of a meson decaying to ALP and other particles.
-    
+
     Parameters:
     - meson: str, name of the meson
     - ma: float, mass of the ALP
     - couplings: dict, couplings relevant for the decay
     - fa: float, decay constant of the ALP
     - br_dark: float, branching ratio to dark sector (default 0)
-    
+
     Returns:
     - float, total width of the meson decay
     """
     if meson not in meson_widths:
         raise ValueError(f"Meson {meson} not recognized.")
-    
+
     return meson_widths[meson] * np.sum([v(ma, couplings, fa, br_dark, **kwargs) for k, v in meson_to_alp.items() if k[0] == meson])
