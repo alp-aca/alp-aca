@@ -8,7 +8,7 @@ from ..constants import mUpsilon3S
 from .classes import MeasurementBase, MeasurementConstantBound, MeasurementInterpolatedBound, MeasurementInterpolated, MeasurementDisplacedVertexBound, MeasurementBinned, rmax_belle, rmax_besIII, MeasurementConstant
 from ..decays.particles import particle_aliases
 from ..decays.decays import parse
-from ..constants import mB, mB0, mBs, mK, mtau, mKst0, mKL, mpi0, mpi_pm, mphi, mZ, mDplus, mDs, mrho, mD0, meta, mUpsilon1S, mJpsi, me, mmu, mSigma_plus, mproton, mXi0, mLambda
+from ..constants import mB, mB0, mBs, mK, mtau, mKst0, mKL, mKS, mpi0, mpi_pm, mphi, mZ, mDplus, mDs, mrho, mD0, meta, mUpsilon1S, mJpsi, me, mmu, mSigma_plus, mproton, mXi0, mLambda
 # Get the directory of the current script
 current_dir = os.path.dirname(__file__)
 
@@ -36,7 +36,7 @@ def data_reading(filename_path):
 def bin_selection(x, qmin, qmax, value, sigmal, sigmar):
     values = 0
     sigmals = 0
-    sigmars = 0 
+    sigmars = 0
     for ii in range(len(qmin)):
         if x > qmin[ii] and x < qmax[ii]:
             values = value[ii]
@@ -67,7 +67,7 @@ invisible = "invisible/"
 def belleII_BtoKnunu(x):
     #INPUT:
         #x:
-    citations.register_inspire('Belle-II:2023esi') 
+    citations.register_inspire('Belle-II:2023esi')
     q2min = [0]
     q2max = [mB0]
     value = [2.3e-5]
@@ -81,7 +81,7 @@ def belleII_BtoKnunu(x):
     #arXiv: 2103.15389
     #Branching ratio
 # def na62_Ktopinunu(x):
-#     citations.register_inspire('NA62:2021zjw') 
+#     citations.register_inspire('NA62:2021zjw')
 #     q2min = [0]
 #     q2max = [mK]
 #     value = [10.6e-11]
@@ -90,12 +90,12 @@ def belleII_BtoKnunu(x):
 #     values, sigmals, sigmars = bin_selection(x, q2min, q2max, value, sigmal, sigmar)
 #     return values, sigmals, sigmars
 
-# #NA62 K+->pi+ pi0(->X) 2020 
+# #NA62 K+->pi+ pi0(->X) 2020
 #     #Experiment: NA62
 #     #arXiv: 2010.07644
 #     #Branching ratio
 # def na62_pi0toinv(x):
-#     citations.register_inspire('NA62:2020pwi') 
+#     citations.register_inspire('NA62:2020pwi')
 #     q2min = [0.110]
 #     q2max = [0.155]
 #     param = [4.4e-9]
@@ -144,7 +144,7 @@ e949_Ktopiinv = MeasurementDisplacedVertexBound(
     #Branching ratio
 
 # def koto_kltopi0nunu(x):
-#     citations.register_inspire('KOTO:2018dsc') 
+#     citations.register_inspire('KOTO:2018dsc')
 #     q2min = [0]
 #     q2max = [0.261]
 #     param = [3.0e-9]
@@ -168,7 +168,7 @@ koto_kltopi0inv = MeasurementInterpolatedBound(
     #arXiv: 1810.09655
     #Branching ratio
 # def koto_kltopi0inv(x):
-#     citations.register_inspire('KOTO:2018dsc') 
+#     citations.register_inspire('KOTO:2018dsc')
 #     q2min = [0]
 #     q2max = [0.261]
 #     param = [2.4e-9]
@@ -182,7 +182,7 @@ koto_kltopi0inv = MeasurementInterpolatedBound(
     #arXiv: 1303.7465
     #Branching ratio
 def babar_bptokpnunu(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [3.7e-5]
@@ -196,7 +196,7 @@ def babar_bptokpnunu(x):
     #arXiv: 1303.7465
     #Branching ratio
 def babar_bptokstarpnunu(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [11.6e-5]
@@ -210,7 +210,7 @@ def babar_bptokstarpnunu(x):
     #arXiv: 1303.7465
     #Branching ratio
 def babar_b0tok0nunu(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [8.1e-5]
@@ -224,7 +224,7 @@ def babar_b0tok0nunu(x):
     #arXiv: 1303.7465
     #Branching ratio
 def babar_b0tokstar0nunu(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [9.3e-5]
@@ -248,7 +248,7 @@ babar_btokstarnunu_lightmediator = MeasurementInterpolated(['Altmannshofer:2023h
     #arXiv: 1303.7465
     #Branching ratio, combined
 def babar_btoknunu_comb(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [3.2e-5]
@@ -262,7 +262,7 @@ def babar_btoknunu_comb(x):
     #arXiv: 1303.7465
     #Branching ratio, combined
 def babar_btokstarnunu_comb(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [7.9e-5]
@@ -276,7 +276,7 @@ def babar_btokstarnunu_comb(x):
     #arXiv: 1303.7465
     #Branching ratio, combined
 def babar_jpsitonunu_comb(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [3.9e-3]
@@ -290,7 +290,7 @@ def babar_jpsitonunu_comb(x):
     #arXiv: 1303.7465
     #Branching ratio, combined
 def babar_psi2stonunu_comb(x):
-    citations.register_inspire('BaBar:2013npw') 
+    citations.register_inspire('BaBar:2013npw')
     q2min = [0]
     q2max = [4.785]
     param = [15.5e-3]
@@ -384,7 +384,7 @@ babar_Bchargedtopichargednunu = MeasurementConstantBound(
     bound=2.3e-5,
     conf_level=0.9,
     mass_parent=mB,
-    rmax=50, 
+    rmax=50,
     lab_boost=0.469/(1-0.469**2)**0.5
 )
 
@@ -413,7 +413,7 @@ belle_B0topi0nunu = MeasurementConstantBound(
     bound=2.3e-5,
     conf_level=0.9,
     mass_parent=mB,
-    rmax=50, 
+    rmax=50,
     lab_boost=0.469/(1-0.469**2)**0.5
 )
 
@@ -457,7 +457,7 @@ delphi_Bstophinunu = MeasurementConstantBound(
     rmax=24
 )
 
-#BESIII D0->pi0 nu nu 2021 
+#BESIII D0->pi0 nu nu 2021
     #Experiment: BESIII
     #arXiv: 2112.14236
     #@ 90% confidence level
@@ -472,7 +472,7 @@ delphi_Bstophinunu = MeasurementConstantBound(
 #    rmax=rmax_besIII
 #)
 
-#CLEO D+->pi+ nu nu 2008 
+#CLEO D+->pi+ nu nu 2008
     #Experiment: CLEO (recast)
     #arXiv: 2002.04623
     #@ 90% confidence level
@@ -513,7 +513,7 @@ def E949_Ktopigammagamma(x):
     q2max = [0.108] #Digamma momentum
     value = [8.3e-9]
     cl = 0.9
-    df = 1 
+    df = 1
     sigmas = sigma(cl, df, value)
     valuep = [0]
     values, sigmals, sigmars = bin_selection(x, q2min, q2max, valuep, sigmas, sigmas)
@@ -540,7 +540,7 @@ def na48_Kltopi0gammagamma(x):
     q2max = [0.110] #Digamma momentum
     value = [0.6e-8]
     cl = 0.9
-    df = 1 
+    df = 1
     sigmas = sigma(cl, df, value)
     valuep = [0]
     values, sigmals, sigmars = bin_selection(x, q2min, q2max, valuep, sigmas, sigmas)
@@ -562,7 +562,7 @@ def ktev_Kltopi0gammagamma(x):
 
 ###### Decays to e e (final state) ######
 
-#Brookhaven  K+->pi+ a (-> e+ e-) 
+#Brookhaven  K+->pi+ a (-> e+ e-)
     #Experiment: Brookhaven
     #arXiv: DOI: 10.1103/PhysRevLett.59.2832
 def brookhaven_Kptopipee(x):
@@ -571,7 +571,7 @@ def brookhaven_Kptopipee(x):
     q2max = [0.100] #
     value = [8e-7]
     cl = 0.9
-    df = 1 
+    df = 1
     sigmas = sigma(cl, df, value)
     valuep = [0]
     values, sigmals, sigmars = bin_selection(x, q2min, q2max, valuep, sigmas, sigmas)
@@ -586,7 +586,7 @@ def ktev_Kltopi0ee(x):
     q2max = [0.362] #Dielectron momentum
     value = [2.8e-10]
     cl = 0.9
-    df = 1 
+    df = 1
     sigmas = sigma(cl, df, value)
     valuep = [0]
     values, sigmals, sigmars = bin_selection(x, q2min, q2max, valuep, sigmas, sigmas)
@@ -615,7 +615,7 @@ def belle_Bptopipee(x):
     q2max = [5.140] #Dielectron momentum
     value = [8.0e-8]
     cl = 0.9
-    df = 1 
+    df = 1
     sigmas = sigma(cl, df, value)
     valuep = [0]
     values, sigmals, sigmars = bin_selection(x, q2min, q2max, valuep, sigmas, sigmas)
@@ -730,7 +730,7 @@ def ktev_KLtopi0mumu(x):
     q2max = [0.350] #Dimuon mass
     value = [3.8e-10]
     cl = 0.9
-    df = 1 
+    df = 1
     sigmas = sigma(cl, df, value)
     valuep = [0]
     values, sigmals, sigmars = bin_selection(x, q2min, q2max, valuep, sigmas, sigmas)
@@ -946,7 +946,7 @@ def lhcb_Dsptopipmumu(x):
     q2max = [0.525, 2.000] #Dimuon mass
     value = [6.9e-8, 16.0e-8]
     cl = 0.9
-    df = 1 
+    df = 1
     sigmas = sigma(cl, df, value)
     valuep = [0]
     values, sigmals, sigmars = bin_selection(x, q2min, q2max, valuep, sigmas, sigmas)
@@ -2107,6 +2107,68 @@ besIII_XiLambda_inv =MeasurementInterpolatedBound(
     lab_boost=11e-3
 )
 
+e787_Ktopipiinv = MeasurementConstantBound(
+    'E787:2000iwe',
+    'invisible',
+    4.3e-5,
+    min_ma = 0,
+    max_ma = mK-mpi0-mpi_pm,
+    rmax = 190
+)
+
+# Table IV of arXiv:1106.3404, assuming three-body phase space.
+# Approximate flight distance from z=400 cm to the calorimeter at z=615 cm;
+# the neutral-kaon momentum spectrum peaks around 2 GeV.
+e391a_KLpi0pi0inv = MeasurementInterpolatedBound(
+    'E391a:2011aa',
+    os.path.join(current_dir, invisible, 'E391a_KL_pi0pi0_invisible.txt'),
+    'invisible',
+    conf_level=0.90,
+    rmax=215,
+    lab_boost=2/mKL,
+    mass_parent=mKL,
+    mass_sibling=2 * mpi0
+)
+
+na482_Kpipiee = MeasurementConstantBound(
+    'NA48:2018gxf',
+    'prompt',
+    (4.24 + 2 * 0.14) * 1e-6,
+    min_ma = 2 * me,
+    max_ma = mK - mpi0 - mpi_pm,
+    conf_level = 0.95,
+    rmin = 1,
+    lab_boost = 60/mK,
+    mass_parent = mK,
+    mass_sibling = mpi0 + mpi_pm
+)
+
+# The 1 cm prompt-vertex scale and representative kaon momenta are estimates.
+# The dipion system is approximated by a particle of mass twice the pion mass.
+na48_KLpipiee = MeasurementConstantBound(
+    'NA48:2003pwz', 'prompt', (3.08 + 2 * 0.20) * 1e-7,
+    min_ma=2 * me, max_ma=mKL - 2 * mpi_pm, conf_level=0.95,
+    rmin=1, lab_boost=100/mKL, mass_parent=mKL, mass_sibling=2 * mpi_pm
+)
+
+na48_KSpipiee = MeasurementConstantBound(
+    'NA48:2003pwz', 'prompt', (4.69 + 2 * 0.30) * 1e-5,
+    min_ma=2 * me, max_ma=mKS - 2 * mpi_pm, conf_level=0.95,
+    rmin=1, lab_boost=100/mKS, mass_parent=mKS, mass_sibling=2 * mpi_pm
+)
+
+ktev_KLpi0pi0ee = MeasurementConstantBound(
+    'KTeV:2002tpo', 'prompt', 6.6e-9,
+    min_ma=2 * me, max_ma=mKL - 2 * mpi0, conf_level=0.90,
+    rmin=1, lab_boost=70/mKL, mass_parent=mKL, mass_sibling=2 * mpi0
+)
+
+ktev_KLpi0pi0mumu = MeasurementConstantBound(
+    'KTeV:2011xrc', 'prompt', 9.2e-11,
+    min_ma=2 * mmu, max_ma=mKL - 2 * mpi0, conf_level=0.90,
+    rmin=1, lab_boost=70/mKL, mass_parent=mKL, mass_sibling=2 * mpi0
+)
+
 def get_measurements(process: str | tuple, exclude_projections: bool = True) -> dict[str, MeasurementBase]:
     """Retrieve measurements based on the given transition.
 
@@ -2416,7 +2478,21 @@ def get_measurements(process: str | tuple, exclude_projections: bool = True) -> 
         return {'MicroBooNE': microboone_Kpiee}
     elif initial == ['K+'] and final == sorted(['photon', 'photon', 'pion+']):
         return {'E787': e787_Ktopigammagamma}
+    elif initial == ['K+'] and final == sorted(['pion+', 'pion0', 'alp']):
+        return {'E787': e787_Ktopipiinv}
+    elif initial == ['K+'] and final == sorted(['pion+', 'pion0', 'electron', 'electron']):
+        return {'NA48/2': na482_Kpipiee}
     #Initial state KL
+    elif initial == ['KL'] and final == sorted(['pion0', 'pion0', 'alp']):
+        return {'E391a': e391a_KLpi0pi0inv}
+    elif initial == ['KL'] and final == sorted(['pion+', 'pion-', 'electron', 'electron']):
+        return {'NA48': na48_KLpipiee}
+    elif initial == ['KL'] and final == sorted(['pion0', 'pion0', 'electron', 'electron']):
+        return {'KTeV': ktev_KLpi0pi0ee}
+    elif initial == ['KL'] and final == sorted(['pion0', 'pion0', 'muon', 'muon']):
+        return {'KTeV': ktev_KLpi0pi0mumu}
+    elif initial == ['KS'] and final == sorted(['pion+', 'pion-', 'electron', 'electron']):
+        return {'NA48': na48_KSpipiee}
     elif initial == ['KL'] and final == sorted(['pion0', 'alp']):
         return {'KOTO': koto_kltopi0inv}
     elif initial == ['KL'] and final == ['electron', 'electron']:
