@@ -14,4 +14,11 @@ observables:
 - Xi0 -> Lambda a
 - Sigma+ -> p a
 - Sigma+ -> p mu mu
+- K+ -> pi+ pi0 a
+- K+ -> pi+ pi0 e e
+- KL -> pi0 pi0 a
+- KL -> pi+ pi- e e
+- KL -> pi0 pi0 e e
+- KL -> pi0 pi0 mu mu
+- KS -> pi+ pi- e e
 tex: '$s \to d a$'
