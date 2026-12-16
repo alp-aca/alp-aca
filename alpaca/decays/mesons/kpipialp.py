@@ -16,7 +16,7 @@ from ...rge import ALPcouplings
 from ...biblio import citations
 
 F_PI = fpi/2**0.5  # GeV; project normalisation f_pi ~ 93 MeV (tr(l_i l_j)=2 delta_ij)
-M_K0 = fit_results['B0md'] + fit_results['B0ms']           # LO chiral prediction, not physical mass
+M_K0_2 = fit_results['B0md'] + fit_results['B0ms']           # LO chiral prediction, not physical mass
 EPS_K = epsilonKaon*np.exp(1j*phiepsilonKaon)
 
 def _integral(amp2, M, m1, m2, m3, order=32):
@@ -50,7 +50,7 @@ def kplus_pipi0_amplitude(s12, s23, c_ds, ma, fa, d_u, d_d, d_s):
     c_sd = np.conj(c_ds)
     qp1, qp2 = _alp_dot_momenta(s12, s23, mK, mpi_pm, mpi0, ma)
     d_u, d_d, d_s = np.diag(fit_results['lam_pi0'])
-    return (M_K0**2*c_sd/(fa*F_PI*(M_K0**2-ma**2))
+    return (M_K0_2*c_sd/(fa*F_PI*(M_K0_2-ma**2))
             * (d_d*qp1 + d_u*qp2 - d_s*(qp1+qp2+ma**2)))
 
 
@@ -61,7 +61,7 @@ def kl_pi0pi0_amplitude(s12, s23, c_ds, ma, fa, d_u, d_d, d_s):
     F = (d_d-d_s)**2*(qp1+qp2) - 2*d_d*d_s*ma**2
     coupling = (1+EPS_K)*c_sd + (1-EPS_K)*c_ds
     return (coupling/(2*np.sqrt(1+abs(EPS_K)**2))
-            * M_K0**2*F/(fa*F_PI*(M_K0**2-ma**2)))
+            * M_K0_2*F/(fa*F_PI*(M_K0_2-ma**2)))
 
 
 def kplus_pipi0_width(ma, couplings: ALPcouplings, fa):
@@ -96,7 +96,7 @@ def _neutral_kaon_pipi_amplitude(s12, s23, c_ds, ma, fa, sign):
     """
     c_sd = np.conj(c_ds)
     qp1, qp2 = _alp_dot_momenta(s12, s23, mKL, mpi_pm, mpi_pm, ma)
-    return (M_K0**2/(fa*F_PI*np.sqrt(1+abs(EPS_K)**2)*(M_K0**2-ma**2))
+    return (M_K0_2/(fa*F_PI*np.sqrt(1+abs(EPS_K)**2)*(M_K0_2-ma**2))
             * ((1+EPS_K)*c_sd*qp2 + sign*(1-EPS_K)*c_ds*qp1))
 
 
