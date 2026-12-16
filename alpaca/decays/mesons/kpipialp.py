@@ -67,7 +67,7 @@ def kl_pi0pi0_amplitude(s12, s23, c_ds, ma, fa, d_u, d_d, d_s):
 def kplus_pipi0_width(ma, couplings: ALPcouplings, fa):
     """Gamma(K+ -> pi+ pi0 a) in GeV; c_ds may be complex, fa in GeV."""
     citations.register_inspire('Alda:2026nrd')
-    if mK < 2*mpi0 + ma:
+    if mK < mpi0 + mpi_pm + ma:
         return 0.0
     c_ds = cqA(couplings)[1,2]
     if c_ds == 0.0:
@@ -80,7 +80,7 @@ def kplus_pipi0_width(ma, couplings: ALPcouplings, fa):
 def kl_pi0pi0_width(ma, couplings: ALPcouplings, fa):
     """Gamma(K_L -> pi0 pi0 a) in GeV; includes the 1/2 identical-pion factor."""
     citations.register_inspire('Alda:2026nrd')
-    if mKL < mpi0 + mpi_pm + ma:
+    if mKL < 2*mpi0 + ma:
         return 0.0
     c_ds = cqA(couplings)[1,2]
     if c_ds == 0.0:
