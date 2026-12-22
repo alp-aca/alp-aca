@@ -68,7 +68,7 @@ def run_leadinglog(couplings: ALPcouplings, scale_out: float) -> ALPcouplings:
         Final energy scale, in GeV
     """
 
-    result = couplings + beta(couplings) * np.log(scale_out/couplings.scale)/(16*np.pi**2)
+    result = couplings + beta(couplings) * np.log(scale_out/couplings.scale)
     result.scale = scale_out
     return result
 
@@ -89,7 +89,7 @@ def run_scipy(couplings: ALPcouplings, scale_out: float, scipy_options: dict) ->
 
     citations.register_inspire('Virtanen:2019joe')
     def fun(t0, y):
-        return beta(ALPcouplings._fromarray(y, np.exp(t0), 'RL_below', couplings.ew_scale))._toarray()/(16*np.pi**2)
+        return beta(ALPcouplings._fromarray(y, np.exp(t0), 'RL_below', couplings.ew_scale))._toarray()
     
     sol = solve_ivp(fun=fun, t_span=(np.log(couplings.scale), np.log(scale_out)), y0=couplings.translate('RL_below')._toarray(), **scipy_options)
     return ALPcouplings._fromarray(sol.y[:,-1], scale_out, 'RL_below', couplings.ew_scale)
