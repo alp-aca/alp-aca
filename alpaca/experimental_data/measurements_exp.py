@@ -2094,7 +2094,7 @@ besIII_Sigmap_inv =MeasurementInterpolatedBound(
     rmax = rmax_besIII,
     mass_parent=mSigma_plus,
     mass_sibling=mproton,
-    lab_boost=11e-3
+    lab_boost=0.834
 )
 
 besIII_XiLambda_inv =MeasurementInterpolatedBound(
@@ -2104,7 +2104,7 @@ besIII_XiLambda_inv =MeasurementInterpolatedBound(
     rmax = rmax_besIII,
     mass_parent=mXi0,
     mass_sibling=mLambda,
-    lab_boost=11e-3
+    lab_boost=0.622
 )
 
 e787_Ktopipiinv = MeasurementConstantBound(
