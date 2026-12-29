@@ -257,8 +257,8 @@ def BR_KS_photons(ma: float, couplings: ALPcouplings, fa: float, br_dark: float,
     else:
         cgamma = cc['cgamma']
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
-    ampK0 = 0.5*alpha_em(mK0)/np.pi * cgamma*csd/fa**2 *fD0*mK0**3/(mK0**2-ma**2+1j*ma*Gamma_a)
-    ampK0bar = 0.5*alpha_em(mK0)/np.pi * cgamma*np.conj(csd)/fa**2 *fD0*mK0**3/(mK0**2-ma**2+1j*ma*Gamma_a)
+    ampK0 = 0.5*alpha_em(mK0)/np.pi * cgamma*csd/fa**2 *fK0*mK0**3/(mK0**2-ma**2+1j*ma*Gamma_a)
+    ampK0bar = 0.5*alpha_em(mK0)/np.pi * cgamma*np.conj(csd)/fa**2 *fK0*mK0**3/(mK0**2-ma**2+1j*ma*Gamma_a)
     eps = epsilonKaon*(np.cos(phiepsilonKaon)+1j*np.sin(phiepsilonKaon))
     amp = ((1+eps)*ampK0-(1-eps)*ampK0bar)/np.sqrt(2*(1+np.abs(eps)**2))
     return br_ksphotons_LD + np.abs(amp)**2*mK0**3/(64*np.pi)/GammaKS
