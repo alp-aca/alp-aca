@@ -180,7 +180,7 @@ def B0torhoa(ma: float, couplings: ALPcouplings, f_a: float=1000, **kwargs):
     gq_eff = coup_low['cdA'][0,2]/f_a
     kallen_factor = kallen(1, mrho**2/mB0**2, ma**2/mB0**2)
     kallen_factor = np.where(kallen_factor>0, kallen_factor, np.nan)
-    return mB0**3*abs(gq_eff)**2/(64*np.pi) * A0_Brho(ma**2)**2 * kallen_factor**1.5
+    return mB0**3*abs(gq_eff)**2/(128*np.pi) * A0_Brho(ma**2)**2 * kallen_factor**1.5   # rho0: isospin 1/2
 
 def Bplustorhoa(ma: float, couplings: ALPcouplings, f_a: float=1000, **kwargs):
     from ...constants import mrho_pm, mB
@@ -270,7 +270,7 @@ def D0torhoa(ma: float, couplings: ALPcouplings, f_a: float, **kwargs):
     gq_eff = (effcouplings_cq1q2_W(coup_low, ma**2, 'c', 'u') - coup_low['cuR'][1,0])/f_a
     kallen_factor = kallen(1, mrho**2/mD0**2, ma**2/mD0**2)
     kallen_factor = np.where(kallen_factor>0, kallen_factor, np.nan)
-    return mD0**3*abs(gq_eff)**2/(64*np.pi) * A0_Drho(ma**2)**2 * kallen_factor**1.5
+    return mD0**3*abs(gq_eff)**2/(128*np.pi) * A0_Drho(ma**2)**2 * kallen_factor**1.5   # rho0: isospin 1/2
 
 def Dplustorhoa(ma: float, couplings: ALPcouplings, f_a: float, **kwargs):
     from ...constants import mDplus, mrho_pm
@@ -397,7 +397,7 @@ def brB0Ka(ma: float, couplings: ALPcouplings, f_a: float=1000, **kwargs):
         return 0
     clow = couplings.match_run(ma, 'RL_below', **kwargs)
     csb = clow['cdL'][1,2]+clow['cdR'][1,2]
-    amp = transition_fv.amp_PtoP(mB0, mK0, f0_BK(ma**2), f_a, csb)/2
+    amp = transition_fv.amp_PtoP(mB0, mK0, f0_BK(ma**2), f_a, csb)   # K0 = d sbar: no isospin factor
     return dwPtoPa(np.abs(amp)**2, mB0, mK0, ma)/GammaB0
 
 def brBplusKsta(ma: float, couplings: ALPcouplings, f_a: float=1000, **kwargs):
@@ -427,5 +427,5 @@ def brB0Ksta(ma: float, couplings: ALPcouplings, f_a: float=1000, **kwargs):
         return 0
     clow = couplings.match_run(ma, 'RL_below', **kwargs)
     csb = clow['cdL'][1,2]+clow['cdR'][1,2]
-    amp = transition_fv.amp_PtoV(mKst0, A0_BKst(ma**2), f_a, csb)/2
+    amp = transition_fv.amp_PtoV(mKst0, A0_BKst(ma**2), f_a, csb)
     return dwPtoVa(np.abs(amp)**2, mB0, mKst0, ma)/GammaB0
