@@ -85,16 +85,18 @@ def f0_Deta(q2):
     citations.register_inspire('Fajfer:2004mv')
     f0_0 = 0.66
     mDprime = 2.3
-    mDst = 2.01
-    return f0_0/(1-q2*mDprime**2/mDst**4)
+    # scalar pole at m_D'. Fajfer:2004mv prints F0 = .../(1 - b q^2/m_D*^2) with b = m_D'^2/m_D*^2; the ratio is
+    # inverted there (their Fig. 4 is reproduced with b = m_D*^2/m_D'^2)
+    return f0_0/(1-q2/mDprime**2)
 
 def f0_Detap(q2):
     citations.register_inspire('Palmer:2013yia')
     citations.register_inspire('Fajfer:2004mv')
     f0_0 = 0.55
     mDprime = 2.3
-    mDst = 2.01
-    return f0_0/(1-q2*mDprime**2/mDst**4)
+    # scalar pole at m_D'. Fajfer:2004mv prints F0 = .../(1 - b q^2/m_D*^2) with b = m_D'^2/m_D*^2; the ratio is
+    # inverted there (their Fig. 4 is reproduced with b = m_D*^2/m_D'^2)
+    return f0_0/(1-q2/mDprime**2)
 
 def A0_Drho(q2):
     citations.register_inspire('Chang:2019mmh')
