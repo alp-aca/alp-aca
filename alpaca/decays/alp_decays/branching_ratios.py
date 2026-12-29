@@ -32,6 +32,8 @@ decay_channels =[
     ('hadrons',),
     ('dark',),
 ] + channels_baryons
+_strangeness = {'proton': 0, 'neutron': 0, 'Lambda': 1, 'Sigma+': 1, 'Sigma0': 1, 'Sigma-': 1, 'Xi0': 2, 'Xi-': 2}
+
 
 @cache
 def _total_decay_width (ma, couplings: ALPcouplings, fa, br_dark = 0.0, **kwargs):
@@ -63,13 +65,17 @@ def _total_decay_width (ma, couplings: ALPcouplings, fa, br_dark = 0.0, **kwargs
     DW_gammapipi = decay_width_gammapipi(ma, couplings, fa, **kwargs)
     DW_gluongluon = decay_width_2gluons(ma, couplings, fa, **kwargs_nointegral)
     DW_2photons = decay_width_2gamma(ma, couplings, fa, **kwargs_nointegral)
-    DWhadr_nopert = DW_3pis + DW_etapipi + DW_etappipi + DW_gammapipi + DW_2w
+    DW_baryons = {b: dw_baryons(ma, couplings, fa, b[0], b[1], **kwargs_nointegral) for b in channels_baryons}
+    # pairs with equal strangeness are part of the hadronic width; the Delta S = 1 ones (s-d coupling) are not
+    DW_bar_had = sum(w for b, w in DW_baryons.items() if _strangeness[b[0]] == _strangeness[b[1]])
+    DW_bar_ds = sum(w for b, w in DW_baryons.items() if _strangeness[b[0]] != _strangeness[b[1]])
+    DWhadr_nopert = DW_3pis + DW_etapipi + DW_etappipi + DW_gammapipi + DW_2w + DW_bar_had
     DWhadr_pert = DW_charm + DW_bottom + DW_gluongluon
     if (DWhadr_pert > DWhadr_nopert) and (ma > 1.4):
         DWhadr = DWhadr_pert
     else:
         DWhadr = DWhadr_nopert
-    DW_sm = DW_elec+DW_muon+DW_tau+DW_2photons+DWhadr+DW_emu+DW_mutau+DW_etau
+    DW_sm = DW_elec+DW_muon+DW_tau+DW_2photons+DWhadr+DW_emu+DW_mutau+DW_etau+DW_bar_ds
     if br_dark > 0.0:
         DW_dark = DW_sm/(1-br_dark)*br_dark
     else:
@@ -101,7 +107,7 @@ def _total_decay_width (ma, couplings: ALPcouplings, fa, br_dark = 0.0, **kwargs
         'DW_dark': DW_dark,
         'DW_tot': DW_sm + DW_dark
         } | {
-            b[0] + b[1]: dw_baryons(ma, couplings, fa, b[0], b[1], **kwargs_nointegral) for b in channels_baryons
+            b[0] + b[1]: DW_baryons[b] for b in channels_baryons
         }
     return DWs
 
