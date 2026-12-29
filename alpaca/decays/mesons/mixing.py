@@ -1,5 +1,6 @@
 import numpy as np
 from ...biblio.biblio import citations
+from .massbasis import match_run_flavour
 from ...common import alpha_s, pars
 from ...rge.classes import ALPcouplings
 from flavio.physics.mesonmixing.amplitude import M12_d_SM, M12_u_SM, G12_u_SM, G12_d_SM
@@ -88,8 +89,8 @@ def coeffs_heavyALP(meson: str, couplings: ALPcouplings, ma, fa, **kwargs) -> np
             cL = coup_low['cdL'][0,1]
             cR = coup_low['cdR'][0,1]
         else:
-            coup_low = couplings.match_run(ma, 'derivative_above', **kwargs)
-            cL = coup_low['cqL'][0,1]
+            coup_low = match_run_flavour(couplings, ma, 'massbasis_ew', **kwargs)
+            cL = coup_low['cdL'][0,1]
             cR = coup_low['cdR'][0,1]
     if meson == 'B0':
         from ...constants import md, mb
@@ -100,8 +101,8 @@ def coeffs_heavyALP(meson: str, couplings: ALPcouplings, ma, fa, **kwargs) -> np
             cL = coup_low['cdL'][0,2]
             cR = coup_low['cdR'][0,2]
         else:
-            coup_low = couplings.match_run(ma, 'derivative_above', **kwargs)
-            cL = coup_low['cqL'][0,2]
+            coup_low = match_run_flavour(couplings, ma, 'massbasis_ew', **kwargs)
+            cL = coup_low['cdL'][0,2]
             cR = coup_low['cdR'][0,2]
     if meson == 'Bs':
         from ...constants import ms, mb
@@ -112,8 +113,8 @@ def coeffs_heavyALP(meson: str, couplings: ALPcouplings, ma, fa, **kwargs) -> np
             cL = coup_low['cdL'][1,2]
             cR = coup_low['cdR'][1,2]
         else:
-            coup_low = couplings.match_run(ma, 'derivative_above', **kwargs)
-            cL = coup_low['cqL'][1,2]
+            coup_low = match_run_flavour(couplings, ma, 'massbasis_ew', **kwargs)
+            cL = coup_low['cdL'][1,2]
             cR = coup_low['cdR'][1,2]
     if meson == 'D0':
         from ...constants import mu, mc
@@ -124,8 +125,8 @@ def coeffs_heavyALP(meson: str, couplings: ALPcouplings, ma, fa, **kwargs) -> np
             cL = coup_low['cuL'][0,1]
             cR = coup_low['cuR'][0,1]
         else:
-            coup_low = couplings.match_run(ma, 'derivative_above', **kwargs)
-            cL = coup_low['cqL'][0,1]
+            coup_low = match_run_flavour(couplings, ma, 'massbasis_ew', **kwargs)
+            cL = coup_low['cuL'][0,1]
             cR = coup_low['cuR'][0,1]
     c2 = (cR*mq1-cL*mq2)**2/(2*ma**2*fa**2)
     c2tilde = (cL*mq1-cR*mq2)**2/(2*ma**2*fa**2)

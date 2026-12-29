@@ -2,6 +2,7 @@ from ...constants import GF, mB0, mBs, fB, fBs, C10, me, mmu, mtau, GammaB, Gamm
 from ...common import kallen, ckm_xi, alpha_em
 from ...rge.classes import ALPcouplings
 from ..alp_decays.branching_ratios import total_decay_width
+from .massbasis import match_run_flavour
 import numpy as np
 from flavio.physics.kdecays.kll import amplitudes_LD
 from ...biblio.biblio import citations
@@ -14,14 +15,14 @@ def amp_Bs_leptons_SM(lepton: str) -> complex:
 
 def amp_Bs_leptons_ALP(lepton: str, ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> complex:
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cl = 'clL'
-        cd = 'cqL'
+        basis = 'massbasis_ew'
+        cl = 'ceL'
+        cd = 'cdL'
     else:
         basis = 'RL_below'
         cl = 'ceL'
         cd = 'cdL'
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     clep = cc['ceR'][genlepton[lepton],genlepton[lepton]] - cc[cl][genlepton[lepton],genlepton[lepton]]
     cbs = np.array([cc[cd][2,1] - cc['cdR'][2,1], cc[cd][1,2] - cc['cdR'][1,2]])
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
@@ -40,14 +41,14 @@ def amp_Bd_leptons_SM(lepton: str) -> complex:
 
 def amp_Bd_leptons_ALP(lepton: str, ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> complex:
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cl = 'clL'
-        cd = 'cqL'
+        basis = 'massbasis_ew'
+        cl = 'ceL'
+        cd = 'cdL'
     else:
         basis = 'RL_below'
         cl = 'ceL'
         cd = 'cdL'
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     clep = cc['ceR'][genlepton[lepton],genlepton[lepton]] - cc[cl][genlepton[lepton],genlepton[lepton]]
     cbs = np.array([cc[cd][2,0] - cc['cdR'][2,0], cc[cd][0,2] - cc['cdR'][0,2]])
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
@@ -66,15 +67,15 @@ def amp_Bs_photons_SM() -> complex:
 
 def amp_Bs_photons_ALP(ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> complex:
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cd = 'cqL'
+        basis = 'massbasis_ew'
+        cd = 'cdL'
     else:
         basis = 'RL_below'
         cd = 'cdL'
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     cbs = np.array([cc[cd][2,1] - cc['cdR'][2,1], cc[cd][1,2] - cc['cdR'][1,2]])
     if ma > couplings.ew_scale:
-        cgamma = cc['cB'] + cc['cW']
+        cgamma = cc['cgamma']
     else:
         cgamma = cc['cgamma']
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
@@ -94,15 +95,15 @@ def amp_Bd_photons_SM() -> complex:
 
 def amp_Bd_photons_ALP(ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> complex:
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cd = 'cqL'
+        basis = 'massbasis_ew'
+        cd = 'cdL'
     else:
         basis = 'RL_below'
         cd = 'cdL'
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     cbd = np.array([cc[cd][2,0] - cc['cdR'][2,0], cc[cd][0,2] - cc['cdR'][0,2]])
     if ma > couplings.ew_scale:
-        cgamma = cc['cB'] + cc['cW']
+        cgamma = cc['cgamma']
     else:
         cgamma = cc['cgamma']
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
@@ -117,16 +118,16 @@ def BR_Bd_photons_ALP(ma: float, couplings: ALPcouplings, fa: float, br_dark: fl
 
 def amp_D0_photons_ALP(ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> complex:
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cu = 'cqL'
+        basis = 'massbasis_ew'
+        cu = 'cuL'
     else:
         basis = 'RL_below'
         cu = 'cuL'
     citations.register_inspire('Burdman:2001tf')
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     ccu = cc[cu][1,0] - cc['cuR'][1,0]
     if ma > couplings.ew_scale:
-        cgamma = cc['cB'] + cc['cW']
+        cgamma = cc['cgamma']
     else:
         cgamma = cc['cgamma']
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
@@ -141,15 +142,15 @@ def BR_D0_photons_ALP(ma: float, couplings: ALPcouplings, fa: float, br_dark: fl
 
 def amp_D0_leptons_ALP(lepton: str, ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> complex:
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cu = 'cqL'
-        cl = 'clL'
+        basis = 'massbasis_ew'
+        cu = 'cuL'
+        cl = 'ceL'
     else:
         basis = 'RL_below'
         cu = 'cuL'
         cl = 'ceL'
     citations.register_inspire('Burdman:2001tf')
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     ccu = cc[cu][1,0] - cc['cuR'][1,0]
     clep = cc['ceR'][genlepton[lepton],genlepton[lepton]] - cc[cl][genlepton[lepton],genlepton[lepton]]
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
@@ -197,14 +198,14 @@ def amp_KS_leptons_LD(lepton: str) -> complex:
 
 def amp_K0_leptons_ALP(lepton: str, ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> complex:
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cd = 'cqL'
-        cl = 'clL'
+        basis = 'massbasis_ew'
+        cd = 'cdL'
+        cl = 'ceL'
     else:
         basis = 'RL_below'
         cd = 'cdL'
         cl = 'ceL'
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     clep = cc['ceR'][genlepton[lepton],genlepton[lepton]] - cc[cl][genlepton[lepton],genlepton[lepton]]
     csd = np.array([cc[cd][1,0] - cc['cdR'][1,0], cc[cd][0,1] - cc['cdR'][0,1]])
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
@@ -244,15 +245,15 @@ def BR_KS_leptons(lepton: str, ma: float, couplings: ALPcouplings, fa: float, br
 def BR_KS_photons(ma: float, couplings: ALPcouplings, fa: float, br_dark: float, **kwargs) -> float:
     from ...constants import br_ksphotons_LD
     if ma > couplings.ew_scale:
-        basis = 'derivative_above'
-        cd = 'cqL'
+        basis = 'massbasis_ew'
+        cd = 'cdL'
     else:
         basis = 'RL_below'
         cd = 'cdL'
-    cc = couplings.match_run(ma, basis, **kwargs)
+    cc = match_run_flavour(couplings, ma, basis, **kwargs)
     csd = cc[cd][1,0] - cc['cdR'][1,0]
     if ma > couplings.ew_scale:
-        cgamma = cc['cB'] + cc['cW']
+        cgamma = cc['cgamma']
     else:
         cgamma = cc['cgamma']
     Gamma_a = total_decay_width(ma, couplings, fa, br_dark, **kwargs)['DW_tot']
