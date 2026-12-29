@@ -111,7 +111,7 @@ na62_Ktopiinv22 = MeasurementInterpolatedBound(
     rmax = 14000,
     mass_parent=mK,
     mass_sibling=mpi_pm,
-    lab_boost=75*mK
+    lab_boost=75/mK
 )
 
 na62_Ktopiinv = MeasurementDisplacedVertexBound(
