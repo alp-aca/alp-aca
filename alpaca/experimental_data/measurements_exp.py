@@ -356,7 +356,8 @@ belle_BchargedtoKchargednunu = MeasurementConstantBound(
     bound=4e-5,
     conf_level=0.9,
     mass_parent=mB,
-    rmax=rmax_belle
+    rmax=rmax_belle,
+    lab_boost=0.42
 )
 
 belle_Bchargedtorhochargednunu = MeasurementConstantBound(
@@ -366,7 +367,7 @@ belle_Bchargedtorhochargednunu = MeasurementConstantBound(
     conf_level=0.9,
     mass_parent=mB,
     rmax=rmax_belle,
-    lab_boost=0.28
+    lab_boost=0.42
 )
 
 #belle_Bchargedtopichargednunu = MeasurementConstantBound(
@@ -395,7 +396,7 @@ belle_B0toK0nunu = MeasurementConstantBound(
     conf_level=0.9,
     mass_parent=mB0,
     rmax=rmax_belle,
-    lab_boost=0.28
+    lab_boost=0.42
 )
 
 belle_B0toK0starnunu = MeasurementConstantBound(
@@ -404,7 +405,8 @@ belle_B0toK0starnunu = MeasurementConstantBound(
     bound=1.8e-5,
     conf_level=0.9,
     mass_parent=mB0,
-    rmax=rmax_belle
+    rmax=rmax_belle,
+    lab_boost=0.42
 )
 
 belle_B0topi0nunu = MeasurementConstantBound(
