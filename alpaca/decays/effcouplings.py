@@ -125,20 +125,8 @@ def effcoupling_baryons_A(couplings: ALPcouplings, ma: float, b1: str, b2: str, 
         ff_cG_umu = lambda ma: ff_BrodskyLepage(ma, 3, 1, mu_pQCD=mu_scale)
         ff_cG_dX = lambda ma: ff_BrodskyLepage(ma, 3, 2, mu_pQCD=mu_scale)
 
-    couplings_scaled_umu = ALPcouplings({
-        'cG': couplings['cG'] * ff_cG_umu(ma),
-        'cuA': couplings['cuA'] * ff_cqA(ma),
-        'cdA': couplings['cdA'] * ff_cqA(ma),
-    }, couplings.scale, couplings.basis, couplings.ew_scale)
-
-    couplings_scaled_dX = ALPcouplings({
-        'cG': couplings['cG'] * ff_cG_dX(ma),
-        'cuA': couplings['cuA'] * ff_cqA(ma),
-        'cdA': couplings['cdA'] * ff_cqA(ma),
-    }, couplings.scale, couplings.basis, couplings.ew_scale)
-
-    mix_shift = mixing_shift(couplings_scaled_umu, ma) # \mathbb{M}_a^{-1}(\mathcal{C})
-    return (-(DB + FB) * np.trace(lambda1 @ mix_shift @ lambda2) - (DB - FB) * np.trace(lambda1 @ lambda2 @ mix_shift) - (SB + sbtilde) * np.trace(lambda1 @ lambda2) * np.trace(mix_shift)) - sbtilde * np.trace(lambda1 @ lambda2) * cGA(couplings_scaled_dX)
+    mix_shift = mixing_shift(couplings, ma, ff_cqA, ff_cG_umu) # \mathbb{M}_a^{-1}(\mathcal{C})
+    return (-(DB + FB) * np.trace(lambda1 @ mix_shift @ lambda2) - (DB - FB) * np.trace(lambda1 @ lambda2 @ mix_shift) - (SB + sbtilde) * np.trace(lambda1 @ lambda2) * np.trace(mix_shift)) - sbtilde * np.trace(lambda1 @ lambda2) * cGA(couplings_scaled_dX) * ff_cG_dX(ma)
 
 def effcoupling_baryons_V(couplings: ALPcouplings, ma: float, b1: str, b2: str, **kwargs):
     citations.register_inspire('Alda:2026nrd')

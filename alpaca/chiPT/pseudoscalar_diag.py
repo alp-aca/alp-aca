@@ -1,5 +1,6 @@
 import numpy as np
 import gvar
+from collections.abc import Callable
 from ..rge import ALPcouplings
 from ..biblio.biblio import citations
 import os
@@ -12,7 +13,7 @@ def eigh_3x3_analytic_np(M):
     """
     Analytically diagonalize a real symmetric 3x3 matrix.
     Returns eigenvalues (ascending) and eigenvectors as rows of R.
-    
+
     Uses the method of: Smith (1961), as used in e.g. Kopp (2008)
     arxiv:physics/0610206 — numerically stable, smooth gradients.
     """
@@ -24,7 +25,7 @@ def eigh_3x3_analytic_np(M):
 
     q  = np.trace(M) / 3.0
     Mq = M - q * np.eye(3)
-    
+
     p2 = (Mq[0,0]**2 + Mq[1,1]**2 + Mq[2,2]**2
           + 2*p1)
     p  = np.sqrt(p2 / 6.0)
@@ -84,7 +85,7 @@ def mass_sol(B0mu, B0md, B0ms, m02, **kwargs):
 class FitResults:
     def __init__(self):
         self.initialized = False
-    
+
     def initialize(self):
         if self.initialized:
             return
@@ -151,17 +152,21 @@ def cGA(couplings: ALPcouplings):
     cqA_matrix = cqA(couplings)
     return couplings['cG'] + np.trace(cqA_matrix)
 
-def coupling_mixing(couplings: ALPcouplings):
+def coupling_mixing(couplings: ALPcouplings, ff_cqAP: float = 1.0, ff_cGA: float = 1.0):
     citations.register_inspire('Alda:2026nrd')
-    # \mathcal{C} in the paper (when no pseudoscalar couplings are present) 
+    # \mathcal{C} in the paper (when no pseudoscalar couplings are present)
     anticomm = lambda A, B: A @ B + B @ A
-    cqA_matrix = cqA(couplings)
-    return -anticomm(fit_results['B0mq'], cqA_matrix) - fit_results['m02']/3 * np.eye(3) * cGA(couplings)
+    cqA_matrix = cqA(couplings) * ff_cqAP
+    return -anticomm(fit_results['B0mq'], cqA_matrix) - fit_results['m02']/3 * np.eye(3) * cGA(couplings) * ff_cGA
 
-def mixing_shift(couplings: ALPcouplings, ma: float):
+def mixing_shift(couplings: ALPcouplings, ma: float, ff_cqAP: Callable | None = None, ff_cGA: Callable | None = None):
     # This is \mathbb{M}_a^{-1}(C)
     citations.register_inspire('Alda:2026nrd')
-    C = coupling_mixing(couplings)
+    if ff_cqAP is None:
+        ff_cqAP = lambda x: 1.0
+    if ff_cGA is None:
+        ff_cGA = lambda x: 1.0
+    C = coupling_mixing(couplings, ff_cqAP(ma), ff_cGA(ma))
     B0mq = fit_results['B0mq']
     m02 = fit_results['m02']
     poles = np.zeros((3,3), dtype=object)
