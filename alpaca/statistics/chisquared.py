@@ -573,7 +573,7 @@ def chi2_obs(measurement: MeasurementBase, transition: str | tuple, ma, coupling
         prob_decay = 1.0
         ctau = None # Arbitrary value
     else:
-        dw = np.vectorize(lambda ma, coupl, fa, br_dark: total_decay_width(ma, coupl, fa, br_dark, **kwargs_dw)['DW_SM'])(ma, couplings, fa, br_dark)
+        dw = np.vectorize(lambda ma, coupl, fa, br_dark: total_decay_width(ma, coupl, fa, br_dark, **kwargs_dw)['DW_tot'])(ma, couplings, fa, br_dark)
         ctau = np.where(br_dark == 1.0, np.inf, 1e-7*hbarc_GeVnm/dw)
         prob_decay = measurement.decay_probability(ctau, ma, theta=kwargs.get('theta', None), br_dark=br_dark)
         prob_decay = np.where(prob_decay < min_probability, np.nan, prob_decay)
