@@ -274,7 +274,7 @@ def ato3pi(ma, m1, m2, m3, model, fa, c, **kwargs): #Eq. S33
     return ffunction(ma)**2/s*result, ffunction(ma)**2/s*error
 
 def decay_width_3pi0pm(ma: float, couplings: ALPcouplings, fa: float, **kwargs):
-    return ato3pi(ma, mpi0, mpi_pm, mpi_pm, couplings, fa, 1, **kwargs)[0]
+    return ato3pi(ma, mpi_pm, mpi_pm, mpi0, couplings, fa, 1, **kwargs)[0]  # ampatopicharged is written for (pi+, pi-, pi0)
 
 def decay_width_3pi000(ma: float, couplings: ALPcouplings, fa: float, **kwargs):
     return ato3pi(ma, mpi0, mpi0, mpi0, couplings, fa, 0, **kwargs)[0]
@@ -572,7 +572,7 @@ def decay_width_gammapipi(ma: float, couplings: ALPcouplings, fa: float, **kwarg
         #edecayrate: Error in decay rate
     
     if ma > 2*mpi_pm:
-        result, error = threebody_decay.decay3body(ampatogammapipi, ma, 0, mpi_pm, mpi_pm, couplings, fa, **kwargs)
+        result, error = threebody_decay.decay3body(ampatogammapipi, ma, mpi_pm, mpi_pm, 0, couplings, fa, **kwargs)
         decayrate = alphaem(ma)*ffunction(ma)**2* result
         edecayrate = alphaem(ma)*ffunction(ma)**2* error
     else: decayrate, edecayrate= [0.0,0.0]
@@ -594,6 +594,6 @@ def decay_width_2w(ma: float, couplings: ALPcouplings, fa: float, **kwargs):
         thetaALP = (c_eta-np.sqrt(2)*s_eta)/np.sqrt(2)*thetaa
         thetaprALP = (s_eta+np.sqrt(2)*c_eta)*thetap
         ampsqr = mrho_pm**4*(ma**4 - 4*ma**2*momega**2)*(3*cG*(kappad + kappau) + np.sqrt(3)*(np.sqrt(2)*thetaALP + thetaprALP))**2/(512*np.pi**4*F0**6)
-        decayrate = np.abs(ampsqr)*threebody_decay.kallen(ma, momega, momega)/(16*np.pi*ma**3)*ffunction(ma)**2
+        decayrate = np.abs(ampsqr)*threebody_decay.kallen(ma, momega, momega)/(32*np.pi*ma**3)*ffunction(ma)**2   # identical particles
     else: decayrate= 0.0
     return decayrate
