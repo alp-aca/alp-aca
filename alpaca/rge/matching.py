@@ -70,8 +70,16 @@ def match(couplings: ALPcouplings, two_loops = False) -> ALPcouplings:
         cZ = couplings['cZ']
         cgammaZ = couplings['cgammaZ']
 
-    Delta_kF = {F: yt**2*ctt*(T3f[F]-Qf[F]*s2w)*np.log(couplings.scale**2/mtop**2) + \
-        alpha_em**2*(0.5*cW/s2w**2*(np.log(couplings.scale**2/mW**2) + 0.5 + delta1) + 2*cgammaZ/s2w/c2w*Qf[F]*(T3f[F]-Qf[F] * s2w)*(np.log(couplings.scale**2/mZ**2) + 1.5 + delta1) + cZ/s2w**2/c2w**2 *(T3f[F]-Qf[F]*s2w)**2 *(np.log(couplings.scale**2/mZ**2) + 0.5 + delta1) ) for F in ['uL', 'dL', 'nuL', 'eL', 'uR', 'dR', 'eR']}
+    # gauge-boson loops: the W couples only to left-handed fields, and the gamma Z and ZZ terms enter the
+    # right-handed couplings with the opposite sign
+    lW = np.log(couplings.scale**2/mW**2)
+    lZ = np.log(couplings.scale**2/mZ**2)
+    Delta_kF = {}
+    for F in ['uL', 'dL', 'nuL', 'eL', 'uR', 'dR', 'eR']:
+        left = F.endswith('L')
+        gauge = 2*cgammaZ/s2w/c2w*Qf[F]*(T3f[F]-Qf[F]*s2w)*(lZ + 1.5 + delta1) + cZ/s2w**2/c2w**2*(T3f[F]-Qf[F]*s2w)**2*(lZ + 0.5 + delta1)
+        wboson = 0.5*cW/s2w**2*(lW + 0.5 + delta1) if left else 0
+        Delta_kF[F] = yt**2*ctt*(T3f[F]-Qf[F]*s2w)*np.log(couplings.scale**2/mtop**2) + alpha_em**2*(wboson + (gauge if left else -gauge))
 
     values = {f'c{F}': couplings[f'c{F}'] + 3/(8*np.pi**2)*Delta_kF[F]*np.eye(3) for F in ['nuL', 'eL', 'dR', 'eR']}
     values |= {f'c{F}': couplings[f'c{F}'][0:2,0:2] + 3/(8*np.pi**2)*Delta_kF[F]*np.eye(2) for F in ['uL', 'uR']}
