@@ -29,7 +29,7 @@ def nsigmas(chi2: float, ndof: float) -> float:
         return np.sqrt(chi2)
     logsf = scipy.stats.chi2.logsf(chi2, ndof) - np.log(2)
     if np.isinf(logsf):
-        logsf = -chi2/2 + (ndof-1) * np.log(chi2) - ndof/2 * np.log(2) - gammaln(ndof/2) - np.log(2)
+        logsf = -chi2/2 + (ndof/2-1) * np.log(chi2) - ndof/2 * np.log(2) - gammaln(ndof/2)
     if logsf > -720:
         return scipy.stats.norm.isf(np.exp(logsf))
     else:
