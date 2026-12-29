@@ -271,7 +271,7 @@ def ato3pi(ma, m1, m2, m3, model, fa, c, **kwargs): #Eq. S33
             result, error = threebody_decay.decay3body(ampatopicharged, ma, m1, m2, m3, model, fa, **kwargs) #Amplitude of decay to pi+ pi- pi0
         else: result, error = [0.0,0.0] 
         #result2, error2 = threebody_decay2.decay3body(ampato3pi0, ma, m1, m2, m3) #Amplitude of decay to 3 neutral pions
-    return ffunction(ma)**2/(2*ma*s)*result, ffunction(ma)**2/(2*ma*s)*error#,k/(2*ma*s)*1/pow(fpi*fa,2)*result2, k/(2*ma*s)*1/pow(fpi*fa,2)*error2
+    return ffunction(ma)**2/s*result, ffunction(ma)**2/s*error
 
 def decay_width_3pi0pm(ma: float, couplings: ALPcouplings, fa: float, **kwargs):
     return ato3pi(ma, mpi0, mpi_pm, mpi_pm, couplings, fa, 1, **kwargs)[0]
@@ -397,7 +397,7 @@ def atoetapipi(ma, m1, m2, m3, model, fa, c, **kwargs): #Eq. S33
         result, error = threebody_decay.decay3body(ampatoetapi0pi0, ma, m1, m2, m3, model, fa, **kwargs)
     else:
         result, error = threebody_decay.decay3body(ampatoetapipi, ma, m1, m2, m3, model, fa, **kwargs)
-    return ffunction(ma)**2/(2*ma*s)*result, ffunction(ma)**2/(2*ma*s)*error
+    return ffunction(ma)**2/s*result, ffunction(ma)**2/s*error
 
 def decay_width_etapipi00(ma: float, couplings: ALPcouplings, fa: float, **kwargs):
     return atoetapipi(ma, meta, mpi0, mpi0, couplings, fa, 0, **kwargs)[0]
@@ -516,7 +516,7 @@ def atoetappipi(ma, m1, m2, m3, model, fa, c, **kwargs): #Eq. S33
         result, error = threebody_decay.decay3body(ampatoetappi0pi0, ma, m1, m2, m3, model, fa, **kwargs)
     else:
         result, error = threebody_decay.decay3body(ampatoetappipi, ma, m1, m2, m3, model, fa, **kwargs)
-    return ffunction(ma)**2/(2*ma*s)*result, ffunction(ma)**2/(2*ma*s)*error
+    return ffunction(ma)**2/s*result, ffunction(ma)**2/s*error
 
 def decay_width_etappipi00(ma: float, couplings: ALPcouplings, fa: float, **kwargs):
     return atoetappipi(ma, metap, mpi0, mpi0, couplings, fa, 0, **kwargs)[0]
