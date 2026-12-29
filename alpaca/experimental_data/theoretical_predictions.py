@@ -70,24 +70,36 @@ def theo_Bstomumu():
     sigmar = sigmal
     return value, sigmal, sigmar
 
+# Seed of the Monte Carlo behind the flavio SM uncertainties
+_SM_SEED = 0
+
+def _flavio_sm_uncertainty(name: str, N: int) -> float:
+    """flavio.sm_uncertainty with a fixed seed, leaving the global numpy random state untouched."""
+    state = np.random.get_state()
+    np.random.seed(_SM_SEED)
+    try:
+        return flavio.sm_uncertainty(name, N=N)
+    finally:
+        np.random.set_state(state)
+
 @cache
-def get_th_uncert(process: str | tuple, N: int = 50) -> float:
+def get_th_uncert(process: str | tuple, N: int = 4000) -> float:
     if process == 'delta_mB0':
-        return flavio.sm_uncertainty('DeltaM_d', N=N)/hbar_GeVps
+        return _flavio_sm_uncertainty('DeltaM_d', N=N)/hbar_GeVps
     elif process == 'delta_mBs':
-        return flavio.sm_uncertainty('DeltaM_s', N=N)/hbar_GeVps
+        return _flavio_sm_uncertainty('DeltaM_s', N=N)/hbar_GeVps
     elif process == 'delta_mK0':
         return 1.8e-3
     elif process == 'epsK':
-        return flavio.sm_uncertainty('eps_K', N=N)
+        return _flavio_sm_uncertainty('eps_K', N=N)
     elif process == 'x_D0':
-        return flavio.sm_uncertainty('x_D', N=N)
+        return _flavio_sm_uncertainty('x_D', N=N)
     elif process == 'phi12_D0':
         return 0
     elif process == 'ASL_B0':
-        return flavio.sm_uncertainty('a_fs_d', N=N)
+        return _flavio_sm_uncertainty('a_fs_d', N=N)
     elif process == 'ASL_Bs':
-        return flavio.sm_uncertainty('a_fs_s', N=N)
+        return _flavio_sm_uncertainty('a_fs_s', N=N)
     elif process in ['B+', 'B-', 'B0', 'Bd0', 'D+', 'D-', 'D0', 'Ds+', 'Ds-', 'K+', 'K-', 'KL', 'KS', 'K0L', 'K0S']:
         return 0
     if isinstance(process, str):
@@ -97,17 +109,17 @@ def get_th_uncert(process: str | tuple, N: int = 50) -> float:
         args = process[1:]
     initial, final = parse(transition)
     if initial == ['Bs'] and final == ['electron', 'electron']:
-        return flavio.sm_uncertainty('BR(Bs->ee)', N=N)
+        return _flavio_sm_uncertainty('BR(Bs->ee)', N=N)
     elif initial == ['Bs'] and final == ['muon', 'muon']:
         return theo_Bstomumu()[1]
     elif initial == ['Bs'] and final == ['tau', 'tau']:
-        return flavio.sm_uncertainty('BR(Bs->tautau)', N=N)
+        return _flavio_sm_uncertainty('BR(Bs->tautau)', N=N)
     elif initial == ['B0'] and final == ['electron', 'electron']:
-        return flavio.sm_uncertainty('BR(B0->ee)', N=N)
+        return _flavio_sm_uncertainty('BR(B0->ee)', N=N)
     elif initial == ['B0'] and final == ['muon', 'muon']:
-        return flavio.sm_uncertainty('BR(B0->mumu)', N=N)
+        return _flavio_sm_uncertainty('BR(B0->mumu)', N=N)
     elif initial == ['B0'] and final == ['tau', 'tau']:
-        return flavio.sm_uncertainty('BR(B0->tautau)', N=N)
+        return _flavio_sm_uncertainty('BR(B0->tautau)', N=N)
     elif initial == ['KL'] and final == ['electron', 'electron']:
         from ..constants import re_ae, me, mKL, re_ae_error, br_KLgammagamma
         a_em = 1/137
