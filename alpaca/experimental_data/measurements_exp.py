@@ -1198,7 +1198,7 @@ belleII_bkee_displvertex = MeasurementDisplacedVertexBound('Belle-II:2023ueh', o
 
 belleII_bks0ee_displvertex = MeasurementDisplacedVertexBound('Belle-II:2023ueh', os.path.join(current_dir, visible, 'belleII_B0K0see_displ.npy'), 0.95)
 
-babar_bkphotons_displvertex = MeasurementDisplacedVertexBound('BaBar:2021ich', os.path.join(current_dir, visible, 'babar_BKphotons_displ.npy'), 0.95)
+babar_bkphotons_displvertex = MeasurementDisplacedVertexBound('BaBar:2021ich', os.path.join(current_dir, visible, 'babar_BKphotons_displ.npy'), 0.90)
 
 babar_bktautau = MeasurementConstantBound('BaBar:2016wgb', 'prompt', 2.25e-3, min_ma = 2*mtau, conf_level=0.9, rmin =100, mass_parent=mB, mass_sibling=mK)
 
