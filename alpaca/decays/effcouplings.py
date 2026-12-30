@@ -1,4 +1,5 @@
 from ..rge import ALPcouplings
+from ..rge.massbasis import match_run_flavour
 from ..rge.runSM import runSM
 from ..common import B0disc_equalmass, ckm_xi, alpha_s
 from ..constants import GF, mu, md, ms, mc, mb, me, mmu, mtau, s2w, mW, mZ, mt
@@ -103,13 +104,32 @@ def offshellphoton(couplings: ALPcouplings, ma: float, s: float) -> complex:
         ceff += 3 * (-1/3)**2 * couplings['cdA'][i,i] * B3(4*mdq**2/ma**2, 4*mdq**2/s)
     return ceff
 
+def _baryon_couplings(couplings, ma, **kwargs):
+    """Light-quark sources at ma, in the VA convention used by chiPT.
+
+    Above the EW scale this is a projection of the six-flavour mass-basis
+    couplings, not an electroweak threshold matching onto the low-energy EFT.
+    """
+    if ma < couplings.ew_scale:
+        return couplings.match_run(ma, 'VA_below', **kwargs)
+    cc = match_run_flavour(couplings, ma, 'massbasis_ew', **kwargs)
+    values = {'cG': cc['cG'], 'cgamma': cc['cgamma']}
+    for f in ('u', 'd'):
+        left, right = cc[f'c{f}L'], cc[f'c{f}R']
+        if f == 'u':
+            left, right = left[:2, :2], right[:2, :2]
+        values[f'c{f}V'] = right + left
+        values[f'c{f}A'] = right - left
+    return ALPcouplings(values, ma, 'VA_below', ew_scale=couplings.ew_scale)
+
+
 def effcoupling_baryons_A(couplings: ALPcouplings, ma: float, b1: str, b2: str, **kwargs):
     citations.register_inspire('Alda:2026nrd')
     sbtilde = kwargs.get('sbtilde', sbtilde_baryons)
     mu_scale = kwargs.get('mu_pQCD_baryons', 1.9)
     ff_spline = kwargs.get('formfactors_baryons_spline', False)
     kwargs = {k: v for k, v in kwargs.items() if k not in ['sbtilde', 'mu_pQCD_baryons', 'formfactors_baryons_spline']}
-    couplings = couplings.match_run(ma, 'VA_below', **kwargs)
+    couplings = _baryon_couplings(couplings, ma, **kwargs)
     DB = (Deltau_U3 - 2*Deltad_U3 + Deltas_U3)/2
     FB = (Deltau_U3 - Deltas_U3)/2
     SB = Deltad_U3
@@ -126,14 +146,14 @@ def effcoupling_baryons_A(couplings: ALPcouplings, ma: float, b1: str, b2: str, 
         ff_cG_dX = lambda ma: ff_BrodskyLepage(ma, 3, 2, mu_pQCD=mu_scale)
 
     mix_shift = mixing_shift(couplings, ma, ff_cqA, ff_cG_umu) # \mathbb{M}_a^{-1}(\mathcal{C})
-    return (-(DB + FB) * np.trace(lambda1 @ mix_shift @ lambda2) - (DB - FB) * np.trace(lambda1 @ lambda2 @ mix_shift) - (SB + sbtilde) * np.trace(lambda1 @ lambda2) * np.trace(mix_shift)) - sbtilde * np.trace(lambda1 @ lambda2) * cGA(couplings_scaled_dX) * ff_cG_dX(ma)
+    return (-(DB + FB) * np.trace(lambda1 @ mix_shift @ lambda2) - (DB - FB) * np.trace(lambda1 @ lambda2 @ mix_shift) - (SB + sbtilde) * np.trace(lambda1 @ lambda2) * np.trace(mix_shift)) - sbtilde * np.trace(lambda1 @ lambda2) * cGA(couplings) * ff_cG_dX(ma)
 
 def effcoupling_baryons_V(couplings: ALPcouplings, ma: float, b1: str, b2: str, **kwargs):
     citations.register_inspire('Alda:2026nrd')
     mu_scale = kwargs.get('mu_pQCD_baryons', 1.9)
     ff_spline = kwargs.get('formfactors_baryons_spline', False)
     kwargs = {k: v for k, v in kwargs.items() if k not in ['mu_pQCD_baryons', 'formfactors_baryons_spline']}
-    couplings = couplings.match_run(ma, 'VA_below', **kwargs)
+    couplings = _baryon_couplings(couplings, ma, **kwargs)
     cqV_matrix = cqV(couplings)
     lambda1 = baryons[b1].T
     lambda2 = baryons[b2]
