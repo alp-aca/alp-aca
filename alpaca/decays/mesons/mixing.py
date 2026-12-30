@@ -1,6 +1,6 @@
 import numpy as np
 from ...biblio.biblio import citations
-from .massbasis import match_run_flavour
+from ...rge.massbasis import match_run_flavour
 from ...common import alpha_s, pars
 from ...rge.classes import ALPcouplings
 from flavio.physics.mesonmixing.amplitude import M12_d_SM, M12_u_SM, G12_u_SM, G12_d_SM

@@ -2,7 +2,7 @@ from ...constants import GF, mB0, mBs, fB, fBs, C10, me, mmu, mtau, GammaB, Gamm
 from ...common import kallen, ckm_xi, alpha_em
 from ...rge.classes import ALPcouplings
 from ..alp_decays.branching_ratios import total_decay_width
-from .massbasis import match_run_flavour
+from ...rge.massbasis import match_run_flavour
 import numpy as np
 from flavio.physics.kdecays.kll import amplitudes_LD
 from ...biblio.biblio import citations

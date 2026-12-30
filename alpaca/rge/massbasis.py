@@ -1,5 +1,5 @@
 import numpy as np
-from ...common import diagonalise_yukawas
+from ..common import diagonalise_yukawas
 
 def match_run_flavour(couplings, ma: float, basis: str, **kwargs):
     """Couplings at mu = ma for a flavour-changing process: basis='RL_below' below the EW scale, basis='massbasis_ew' above.
