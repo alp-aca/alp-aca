@@ -144,8 +144,10 @@ def diagonalise_yukawas(yu, yd, ye):
     rephasing_d_h = np.conj(rephasing_d)
     lu_p = lu @ rephasing_u_h
     ld_p = ld @ rephasing_d_h
-    ru_p = ru @ rephasing_u_h
-    rd_p = rd @ rephasing_d_h
+    # ru and rd are V-dagger from the SVD; rephase their rows so that
+    # the returned right rotations acquire the same phases as the left ones.
+    ru_p = rephasing_u @ ru
+    rd_p = rephasing_d @ rd
 
     return {'u': (lu_p, mu, ru_p.conj().T),
             'd': (ld_p, md, rd_p.conj().T),
