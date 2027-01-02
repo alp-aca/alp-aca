@@ -28,7 +28,7 @@ def Kminustopia(ma: float, couplings: ALPcouplings, f_a: float=1000, delta8=0, *
     kS = coupl_low['cdL'][1,1]
     parsSM = runSM(mK)
     Vckm = parsSM['CKM']
-    
+
     chiralG8 = -GF/np.sqrt(2)*np.conjugate(Vckm[0,0])*Vckm[0,1]*g8
     chiralG2712 = -GF/np.sqrt(2)*np.conjugate(Vckm[0,0])*Vckm[0,1]*g2712
     chiralG2732 = -GF/np.sqrt(2)*np.conjugate(Vckm[0,0])*Vckm[0,1]*g2732
@@ -36,7 +36,7 @@ def Kminustopia(ma: float, couplings: ALPcouplings, f_a: float=1000, delta8=0, *
     chiral_contrib = (fpi**2*chiralG8*(16*cG*(ma**2 - mK**2)*(mK**2 - mpi_pm**2) - cVdd*(ma**2 - mK**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2) + cVss*(ma**2 - mK**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2) +2*cAuu*(mK**2 - mpi_pm**2)*(4*ma**2 - 4*mK**2 + mpi_pm**2) - cAss*(3*ma**4 - 3*ma**2*mK**2 + 4*mK**4 - 5*mK**2*mpi_pm**2 + mpi_pm**4) + cAdd*(3*ma**4 - 4*mK**4 + 5*mK**2*mpi_pm**2 - mpi_pm**4 + ma**2*(mK**2 - 4*mpi_pm**2)) + (8*epsisos*(cAuu*ma**2*(5*ma**2 - 4*mK**2 - mpi_pm**2)*(mK**2 - mpi_pm**2)**2 + (mK**2 - mpi_pm**2)*(cAdd*ma**2*(ma**2 - mK**2)*(9*ma**2 - 4*mK**2 - 5*mpi_pm**2) - (ma**2 - mpi_pm**2)*(cAss*ma**2*(9*ma**2 - 8*mK**2 - mpi_pm**2) - 16*cG*(ma**2 - mK**2)*(mK**2 - mpi_pm**2)))))/(np.sqrt(3)*(ma**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2))))/(4*f_a*(3*ma**2 - 4*mK**2 + mpi_pm**2)) #G8
     chiral_contrib += (fpi**2*chiralG2712*(4*cAuu*(mK**2 - mpi_pm**2)*(ma**2 - 4*mK**2 + mpi_pm**2) - cVdd*(ma**2 - mK**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2) + cVss*(ma**2 - mK**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2) + 8*cG*(mK**2 - mpi_pm**2)*(ma**2 - 4*mK**2 + 3*mpi_pm**2) + 3*cAdd*(ma**4 - ma**2*mK**2 - 4*mK**4 + 5*mK**2*mpi_pm**2 - mpi_pm**4) + cAss*(-3*ma**4 - ma**2*(mK**2 - 4*mpi_pm**2) + 7*(4*mK**4 - 5*mK**2*mpi_pm**2 + mpi_pm**4)) + (8*epsisos*(2*cAuu*ma**2*(mK**2 - mpi_pm**2)**2*(5*ma**2 - 12*mK**2 + 7*mpi_pm**2) + (mK**2 - mpi_pm**2)*(-((ma**2 - mpi_pm**2)*(4*cG*(ma**2 + 4*mK**2 - 5*mpi_pm**2)*(mK**2 - mpi_pm**2) + cAss*ma**2*(9*ma**2 - 28*mK**2 + 19*mpi_pm**2))) + cAdd*ma**2*(9*ma**4 + 24*mK**4 - 10*mK**2*mpi_pm**2 - 5*mpi_pm**4 + ma**2*(-38*mK**2 + 20*mpi_pm**2)))))/(np.sqrt(3)*(ma**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2))))/(4*f_a*(3*ma**2 - 4*mK**2 + mpi_pm**2)) #G2712
     chiral_contrib += (fpi**2*chiralG2732*(8*cG*(ma**2 - mK**2)*(mK**2 - mpi_pm**2) - cVdd*(ma**2 - mK**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2) + cVss*(ma**2 - mK**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2) +cAss*(-3*ma**4 + 4*mK**4 - 5*mK**2*mpi_pm**2 + mpi_pm**4 - ma**2*(mK**2 - 4*mpi_pm**2)) + (4*cAuu*(mK**2 - mpi_pm**2)*(ma**4 + 4*mK**2*mpi_pm**2 - mpi_pm**4 - ma**2*(mK**2 + 3*mpi_pm**2)))/(ma**2 - mpi_pm**2) + (3*cAdd*(ma**6 - ma**4*(mK**2 + mpi_pm**2) + ma**2*(4*mK**2*mpi_pm**2 - 3*mpi_pm**4) - mpi_pm**2*(4*mK**4 - 5*mK**2*mpi_pm**2 + mpi_pm**4)))/(ma**2 - mpi_pm**2) + (8*epsisos*(2*cAuu*ma**2*(mK**2 - mpi_pm**2)**2*(5*ma**2 - 6*mK**2 + mpi_pm**2) + (mK**2 - mpi_pm**2)*(cAdd*ma**2*(ma**2 - mpi_pm**2)*(9*ma**2 - 11*mK**2 + 2*mpi_pm**2) - 4*cG*(mK**2 - mpi_pm**2)*(ma**4 + 12*mK**4 - 13*mK**2*mpi_pm**2 + 2*mpi_pm**4 + ma**2*(-11*mK**2 + 9*mpi_pm**2)) + cAss*ma**2*(-9*ma**4 + 12*mK**4 - 25*mK**2*mpi_pm**2 + 4*mpi_pm**4 + ma**2*(mK**2 + 17*mpi_pm**2)))))/(np.sqrt(3)*(ma**2 - mpi_pm**2)*(3*ma**2 - 4*mK**2 + mpi_pm**2))))/(4*f_a*(3*ma**2 - 4*mK**2 + mpi_pm**2)) #G2732
-    
+
     amp = chiral_contrib-(mK**2-mpi_pm**2)/(2*f_a)*(coupl_low['cdR'][0,1]+coupl_low['cdL'][0,1])
     return np.abs(amp)**2/(16*np.pi*mK)*np.sqrt(kallen(1, mpi_pm**2/mK**2, ma**2/mK**2))/GammaK
 
@@ -229,23 +229,23 @@ def Dplustopiplusa(ma: float, couplings: ALPcouplings, f_a: float, **kwargs):
     return mDplus**3*abs(gq_eff)**2/(64*np.pi) * f0_Dpi(ma**2)**2*np.sqrt(kallen_factor)*(1-mpi_pm**2/mDplus**2)**2
 
 def D0toetaa(ma: float, couplings: ALPcouplings, f_a: float, **kwargs):
-    from ...constants import mD0, meta
+    from ...constants import mD0, meta, etaq_angle
     from ...common import f0_Deta, kallen
     if ma > mD0-meta:
         return 0
     coup_low = couplings.match_run(ma, 'RL_below', **kwargs)
-    gq_eff = (effcouplings_cq1q2_W(coup_low, ma**2, 'c', 'u') + coup_low['cuR'][1,0])/f_a
+    gq_eff = (effcouplings_cq1q2_W(coup_low, ma**2, 'c', 'u') + coup_low['cuR'][1,0])/f_a * np.cos(etaq_angle)
     kallen_factor = kallen(1, meta**2/mD0**2, ma**2/mD0**2)
     kallen_factor = np.where(kallen_factor>0, kallen_factor, np.nan)
     return mD0**3*abs(gq_eff)**2/(128*np.pi) * f0_Deta(ma**2)**2*np.sqrt(kallen_factor)*(1-meta**2/mD0**2)**2
 
 def D0toetapa(ma: float, couplings: ALPcouplings, f_a: float, **kwargs):
-    from ...constants import mD0, metap
+    from ...constants import mD0, metap, etaq_angle
     from ...common import f0_Detap, kallen
     if ma > mD0-metap:
         return 0
     coup_low = couplings.match_run(ma, 'RL_below', **kwargs)
-    gq_eff = (effcouplings_cq1q2_W(coup_low, ma**2, 'c', 'u') + coup_low['cuR'][1,0])/f_a
+    gq_eff = (effcouplings_cq1q2_W(coup_low, ma**2, 'c', 'u') + coup_low['cuR'][1,0])/f_a * np.sin(etaq_angle)
     kallen_factor = kallen(1, metap**2/mD0**2, ma**2/mD0**2)
     kallen_factor = np.where(kallen_factor>0, kallen_factor, np.nan)
     return mD0**3*abs(gq_eff)**2/(128*np.pi) * f0_Detap(ma**2)**2*np.sqrt(kallen_factor)*(1-metap**2/mD0**2)**2
@@ -310,7 +310,7 @@ class ftilde_JpsiClass:
             self.init()
             self.initialized = True
         return self.interpolator(x)
-    
+
 ftilde_Jpsi = ftilde_JpsiClass()
 
 def BR_Vagamma(ma: float, couplings: ALPcouplings, mV: float, BeeV: float, GammaV: float, quark: str, f_a: float=1000, **kwargs):
@@ -354,10 +354,10 @@ def Mixed_QuarkoniaSearches(ma: float, couplings: ALPcouplings, mV: float, quark
         GammaV = GammaUpsilon3S
     else:
         raise ValueError("mV must be mJpsi or mUpsilon3S")
-    
+
     sigma_peak=sigmapeak(mV, BeeV)
     return BR_Vagamma(ma, couplings, mV, BeeV, GammaV, quark, f_a, **kwargs)+sigmaNR_gammaALP(ma, couplings, mV**2, f_a, **kwargs)/(Corr_Factor*sigma_peak)
-        
+
 def dwPtoPa(ampsq: float, mP1: float, mP2: float, ma: float):
     from ...common import kallen
     return ampsq/(16*np.pi*mP1)*np.sqrt(kallen(1, mP2**2/mP1**2, ma**2/mP1**2))

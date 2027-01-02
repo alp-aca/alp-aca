@@ -23,13 +23,13 @@ class PreInitializedDict:
                 self._setup()
             return func(self._wrapped, *args, **kwargs)
         return inner
-    
+
     __getitem__ = new_method(operator.getitem)
     def get(self, item, default):
         if not self._is_init:
             self._setup()
         return self._wrapped.get(item, default)
-    
+
     __setitem__ = new_method(operator.setitem)
     def set(self, item, value):
         if not self._is_init:
@@ -222,6 +222,10 @@ lambdaB0 = Constant(0.35, 'Bosch:2002bv')
 # D0 -> gamma gamma
 b_D0gammagamma_VMD = Constant(9.3e-10, 'Burdman:2001tf')
 c_D0gammagamma_VMD = Constant(9.4e-10, 'Burdman:2001tf')
+
+# Mixing angle in D0 -> eta(') a
+# f0_Deta is the form factor of the light-quark state eta_q: eta = cos(phi) eta_q - sin(phi) eta_s,
+etaq_angle = Constant(np.radians(40), 'Fajfer:2004mv')
 
 # KL,S->ll long-distance contributions
 re_ae = Constant(31.68, 'Hoferichter:2023wiy')
